@@ -169,7 +169,7 @@ Basado en `DESIGN.md` (guia de estilo "industrial command deck"):
 
 ## Cambios recientes
 
-- Nueva pagina **Emisiones** (`/app/emisiones`): toneladas-km y CO2 estimado con rango por municipio, departamento y corredor, metodo y limites visibles; el Inicio se reescribio alrededor del problema (vacio en el modelo colombiano de madurez de ciudades inteligentes) y de la alineacion con sus dimensiones.
+- El Inicio describe la plataforma (datos RNDC depurados, portal privado por empresa, asistente verificado). Se retiro la pagina de Emisiones y el enfoque ambiental (decision del 3-nov-2026); el seguimiento de CO2 por vehiculo de Telemetria GPS se conserva.
 - Asistente IA: preguntas sugeridas que el sistema responde, y textos sin el modelo retirado (Llama).
 - Rediseno completo segun `DESIGN.md`.
 - Graficos de barras y de torta corregidos (Fragments incompatibles con recharts 2.15 + React 19; contenedor de alto fijo en tortas con muchas categorias).

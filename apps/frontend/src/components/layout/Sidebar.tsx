@@ -21,7 +21,6 @@ const EMPRESA_ITEMS: NavItem[] = [
 const PUBLIC_ITEMS: NavItem[] = [
   { to: '/app/estadisticas', label: 'Estadísticas' },
   { to: '/app/manifiestos', label: 'Manifiestos' },
-  { to: '/app/emisiones', label: 'Emisiones' },
   { to: '/app/telemetria', label: 'Telemetría' },
   { to: '/app/empresas', label: 'Empresas' },
   { to: '/app/geografia', label: 'Geografía' },

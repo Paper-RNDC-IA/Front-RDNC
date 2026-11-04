@@ -110,8 +110,8 @@ function MessageBubble({ msg }: { msg: UiMessage }): JSX.Element {
 const SUGGESTIONS = [
   'Dame un resumen de mi archivo GPS más reciente',
   '¿Cuántos viajes salieron de Antioquia en 2024 y a qué departamentos van?',
-  '¿Cuánto CO₂ emite el transporte de carga que sale de Antioquia?',
-  'Explícame cómo se estiman las emisiones de CO₂',
+  '¿Un registro del RNDC es lo mismo que un viaje?',
+  'Explícame el análisis de nodos de parada del GPS',
   'Compara mis vehículos con un gráfico',
   '¿Qué debe tener un archivo GPS antes de subirlo?',
 ];
@@ -237,8 +237,8 @@ export function CompanyChatPage(): JSX.Element {
               <p className="text-base font-semibold text-slate-700">¿En qué te puedo ayudar hoy?</p>
               <p className="mt-1 max-w-sm text-sm text-slate-500">
                 Pregunta sobre tus archivos GPS, el transporte de carga de un departamento o
-                municipio, o las emisiones de CO₂ estimadas. Cada cifra se verifica contra los
-                datos; si no se puede respaldar, el asistente lo dice.
+                municipio. Cada cifra se verifica contra los datos; si no se puede respaldar, el
+                asistente lo dice.
               </p>
               <div className="mt-5 grid gap-2 sm:grid-cols-2">
                 {SUGGESTIONS.map((suggestion) => (
