@@ -35,7 +35,6 @@ apps/frontend/
     adapters/           # transformaciones API -> UI
     hooks/              # logica por pagina
     types/              # contratos de datos
-    constants/          # mocks y constantes
     utils/              # utilidades (format, export, fechas)
     styles/             # estilos globales
     test/               # pruebas
@@ -166,13 +165,3 @@ Basado en `DESIGN.md` (guia de estilo "industrial command deck"):
 - Sin filtro de fechas se consulta todo el corpus (2022-2026); el rango por defecto ya no es "ultimos 30 dias".
 - El directorio publico de empresas no trae vehiculos ni cumplimiento: esas piezas se ocultan cuando no hay datos.
 - La capa "Regalias" del mapa es ilustrativa (factor arbitrario en el backend) y no debe citarse.
-
-## Cambios recientes
-
-- El Inicio describe la plataforma (datos RNDC depurados, portal privado por empresa, asistente verificado). Se retiro la pagina de Emisiones y el enfoque ambiental (decision del 3-nov-2026); el seguimiento de CO2 por vehiculo de Telemetria GPS se conserva.
-- Asistente IA: preguntas sugeridas que el sistema responde, y textos sin el modelo retirado (Llama).
-- Rediseno completo segun `DESIGN.md`.
-- Graficos de barras y de torta corregidos (Fragments incompatibles con recharts 2.15 + React 19; contenedor de alto fijo en tortas con muchas categorias).
-- Tablas con clave de fila compuesta (`getRowKey`) para evitar claves duplicadas.
-- Estadisticas: KPI de viajes y toneladas con variacion real contra el periodo anterior; "Participacion por anio" en lugar de por modulo.
-- `.env.local`, `node_modules`, `dist` y `*.tsbuildinfo` ya no se versionan.
