@@ -14,6 +14,7 @@ export const endpoints = {
     routeRanking: '/api/manifests/ranking-routes',
     companyRanking: '/api/manifests/ranking-companies',
     distribution: '/api/manifests/distribution',
+    sectores: '/api/manifests/sectores',
     top20: '/api/manifests/top20',
     summary: '/api/manifests/summary',
     interanual: '/api/manifests/interanual',

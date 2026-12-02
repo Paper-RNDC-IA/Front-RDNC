@@ -54,6 +54,10 @@ function normalizeDashboard(payload: unknown): Omit<StatsDashboardApi, 'healthSt
       trend: toNumber(manifests.variacion_toneladas) >= 0 ? 'up' : 'down',
     },
     {
+      label: 'Galones (carga liquida)',
+      value: toNumber(manifests.total_galones),
+    },
+    {
       label: 'Empresas Activas',
       value: toNumber(companies.empresas_activas ?? manifests.empresas_activas),
     },

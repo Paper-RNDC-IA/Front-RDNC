@@ -13,6 +13,7 @@ import {
   getManifestKpis,
   getManifestTrends,
   getRouteRanking,
+  getSectorDistribution,
 } from '../services/manifests.service';
 import type { ChartDatum, DateRange, KpiItem } from '../types/common';
 import { getDefaultDateRange, normalizeDateRange } from '../utils/date';
@@ -26,6 +27,7 @@ type ManifiestosPageState = {
   routeRanking: Array<Record<string, string | number>>;
   companyRanking: Array<Record<string, string | number>>;
   distribution: ChartDatum[];
+  sectors: ChartDatum[];
 };
 
 export function useManifiestosPage() {
@@ -40,6 +42,7 @@ export function useManifiestosPage() {
     routeRanking: [],
     companyRanking: [],
     distribution: [],
+    sectors: [],
   });
 
   const load = useCallback(async (dateRange: DateRange) => {
@@ -47,13 +50,15 @@ export function useManifiestosPage() {
     setState((prev) => ({ ...prev, loading: true, error: null }));
 
     try {
-      const [kpisRes, trendsRes, routeRes, companyRes, distributionRes] = await Promise.all([
-        getManifestKpis(dateRange),
-        getManifestTrends(dateRange),
-        getRouteRanking(dateRange),
-        getCompanyRanking(dateRange),
-        getManifestDistribution(dateRange),
-      ]);
+      const [kpisRes, trendsRes, routeRes, companyRes, distributionRes, sectorsRes] =
+        await Promise.all([
+          getManifestKpis(dateRange),
+          getManifestTrends(dateRange),
+          getRouteRanking(dateRange),
+          getCompanyRanking(dateRange),
+          getManifestDistribution(dateRange),
+          getSectorDistribution(),
+        ]);
 
       if (requestId !== requestIdRef.current) {
         return;
@@ -67,6 +72,7 @@ export function useManifiestosPage() {
         routeRanking: adaptRouteRanking(routeRes),
         companyRanking: adaptCompanyRanking(companyRes),
         distribution: adaptManifestDistribution(distributionRes),
+        sectors: adaptManifestDistribution(sectorsRes),
       }));
     } catch (error) {
       if (requestId !== requestIdRef.current) {
@@ -114,6 +120,7 @@ export function useManifiestosPage() {
       routeRanking: state.routeRanking,
       companyRanking: state.companyRanking,
       distribution: state.distribution,
+      sectors: state.sectors,
       setDateRange,
       reload,
     }),

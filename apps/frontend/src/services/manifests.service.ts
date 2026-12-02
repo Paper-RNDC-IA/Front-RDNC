@@ -95,7 +95,12 @@ function normalizeDistribution(payload: unknown): ManifestDistributionApi[] {
 
   return payload.filter(isRecord).map((item) => ({
     status: String(
-      item.categoria ?? item.status ?? item.tipo_mercancia ?? item.label ?? 'Sin categoria',
+      item.categoria ??
+        item.sector ??
+        item.status ??
+        item.tipo_mercancia ??
+        item.label ??
+        'Sin categoria',
     ),
     total: toNumber(item.total ?? item.value),
   }));
@@ -155,6 +160,11 @@ export async function getManifestDistribution(
     endpoints.manifests.distribution,
     buildDateQuery(dateRange),
   );
+  return normalizeDistribution(response);
+}
+
+export async function getSectorDistribution(): Promise<ManifestDistributionApi[]> {
+  const response = await api.get<unknown>(endpoints.manifests.sectores);
   return normalizeDistribution(response);
 }
 

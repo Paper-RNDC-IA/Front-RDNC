@@ -19,6 +19,7 @@ export type StatsDashboardRawApi = {
   manifiestos?: {
     total_manifiestos?: number;
     total_toneladas?: number;
+    total_galones?: number;
     empresas_activas?: number;
     variacion_manifiestos?: number;
     variacion_toneladas?: number;

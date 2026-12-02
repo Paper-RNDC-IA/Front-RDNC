@@ -37,6 +37,7 @@ export function ManifiestosPage(): JSX.Element {
     routeRanking,
     companyRanking,
     distribution,
+    sectors,
     setDateRange,
     reload,
   } = useManifiestosPage();
@@ -265,6 +266,24 @@ export function ManifiestosPage(): JSX.Element {
               }}
             />
           </div>
+          <BarChartWidget
+            title="Carga por sector logistico"
+            subtitle="Viajes por uso real de la mercancia, clasificada por su codigo"
+            data={sectors}
+            dataKey="value"
+            xKey="label"
+            horizontal
+            sortDescending
+            sourceLabel="RNDC publico"
+            help={{
+              description:
+                'Agrupa la mercancia por su codigo (Sistema Armonizado, ONU o Basilea) en sectores logisticos.',
+              xAxis: 'Viajes del sector en todo el corpus.',
+              yAxis: 'Sector logistico.',
+              interpretation:
+                'Los combustibles y quimicos liquidos pesan poco en toneladas porque se miden en galones.',
+            }}
+          />
           <BarChartWidget
             title="Ranking visual de rutas"
             subtitle="Top corredores por viajes para lectura rapida"
