@@ -1,4 +1,5 @@
 import { MarkdownLite } from '../components/common/MarkdownLite';
+import { ValoracionRespuesta } from '../components/common/ValoracionRespuesta';
 import { useEffect, useRef, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, Line, LineChart, Tooltip, XAxis, YAxis } from 'recharts';
 
@@ -11,6 +12,7 @@ type UiMessage = {
   role: 'user' | 'assistant';
   content: string;
   chart?: AiChatChart | null;
+  turnoId?: string | null;
 };
 
 // Recharts <ResponsiveContainer> mide 0x0 al montar dentro de un mensaje de chat que
@@ -97,6 +99,7 @@ function MessageBubble({ msg }: { msg: UiMessage }): JSX.Element {
             reemplaza el criterio de un profesional de logística.
           </p>
         ) : null}
+        {!isUser && msg.turnoId ? <ValoracionRespuesta turnoId={msg.turnoId} /> : null}
       </div>
       {!isUser && msg.chart ? (
         <div className="mt-2 w-full max-w-2xl">
@@ -178,7 +181,13 @@ export function CompanyChatPage(): JSX.Element {
       const reply = await sendAiChat(history);
       setMessages((prev) => [
         ...prev,
-        { id: `a-${Date.now()}`, role: 'assistant', content: reply.text, chart: reply.chart },
+        {
+          id: `a-${Date.now()}`,
+          role: 'assistant',
+          content: reply.text,
+          chart: reply.chart,
+          turnoId: reply.turnoId,
+        },
       ]);
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Error al conectar con el asistente.';
@@ -316,6 +325,9 @@ export function CompanyChatPage(): JSX.Element {
               </svg>
             </button>
           </div>
+          <p className="mt-1.5 text-[11px] text-slate-400">
+            No escribas datos personales. Guardamos las preguntas y respuestas para revisarlas.
+          </p>
         </div>
       </div>
     </section>

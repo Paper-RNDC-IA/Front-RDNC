@@ -22,10 +22,15 @@ export type AiChatChart = {
 export type AiChatResult = {
   text: string;
   chart: AiChatChart | null;
+  turnoId: string | null;
 };
 
 export async function sendAiChat(messages: AiChatMessage[]): Promise<AiChatResult> {
-  const data = await httpRequest<{ response?: string; chart?: AiChatChart | null }>(
+  const data = await httpRequest<{
+    response?: string;
+    chart?: AiChatChart | null;
+    turno_id?: string;
+  }>(
     '/api/ai/chat',
     {
       method: 'POST',
@@ -35,7 +40,26 @@ export async function sendAiChat(messages: AiChatMessage[]): Promise<AiChatResul
   );
 
   if (!data.response) throw new Error('La respuesta del asistente llegó vacía.');
-  return { text: data.response, chart: data.chart ?? null };
+  return { text: data.response, chart: data.chart ?? null, turnoId: data.turno_id ?? null };
+}
+
+export type MotivoValoracion =
+  | 'cifra_incorrecta'
+  | 'no_respondio'
+  | 'no_entendio'
+  | 'fuera_de_alcance'
+  | 'otro';
+
+export async function enviarValoracion(
+  turnoId: string,
+  valor: 1 | -1,
+  motivo?: MotivoValoracion,
+  comentario?: string,
+): Promise<void> {
+  await httpRequest('/api/ai/valoracion', {
+    method: 'POST',
+    body: JSON.stringify({ turno_id: turnoId, valor, motivo, comentario }),
+  });
 }
 
 export type AiChatHistoryEntry = {
